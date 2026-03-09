@@ -1,4 +1,4 @@
-import { useState, useEffect, useCallback, useRef } from "react";
+import { useState, useEffect } from "react";
 
 /* ============================================================
    GIGPILOT AI — Full SaaS Platform
@@ -223,7 +223,7 @@ const SAMPLE_OUTREACH = [
 // ─── HELPERS ───────────────────────────────────────────────────────────────────
 const scoreColor = s => s>=85?{bg:"rgba(0,212,170,.18)",c:"#00d4aa"}:s>=70?{bg:"rgba(245,166,35,.18)",c:"#f5a623"}:{bg:"rgba(255,95,126,.18)",c:"#ff5f7e"};
 const fmtDate = d => new Date(d).toLocaleDateString("en-US",{month:"short",day:"numeric",year:"numeric"});
-const StatusBadge = ({s}) => s==="replied"?<span className="badge b-teal">✓ Replied</span>:s==="sent"?<span className="badge b-sky">→ Sent</span>:<span className="badge b-dim">— No response</span>;
+const StatusBadge = ({s}: {s: string}) => s==="replied"?<span className="badge b-teal">✓ Replied</span>:s==="sent"?<span className="badge b-sky">→ Sent</span>:<span className="badge b-dim">— No response</span>;
 
 // Smart venue matching
 function matchVenues(profile, allVenues) {
